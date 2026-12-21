@@ -299,14 +299,12 @@ namespace PIUInfinityPatcher
         private ManualResetEvent _runDoneEvent = new ManualResetEvent(true);
 
         // Self-test mode fields
-        private string _selfTestClassicImg;
-        private string _selfTestInvalidImg;
+        private string _selfTestImg;
         private string _selfTestOutFile;
 
-        public MainForm(string initialImagePath, string selfTestClassic, string selfTestInvalid, string selfTestOut)
+        public MainForm(string initialImagePath, string selfTestImg, string selfTestOut)
         {
-            _selfTestClassicImg = selfTestClassic;
-            _selfTestInvalidImg = selfTestInvalid;
+            _selfTestImg = selfTestImg;
             _selfTestOutFile = selfTestOut;
 
             BuildUi();
@@ -673,7 +671,7 @@ namespace PIUInfinityPatcher
 
         private void OnFormShown(object sender, EventArgs e)
         {
-            if (!string.IsNullOrEmpty(_selfTestClassicImg))
+            if (!string.IsNullOrEmpty(_selfTestImg))
             {
                 ThreadPool.QueueUserWorkItem(delegate { RunSelfTest(); });
             }
@@ -1137,7 +1135,7 @@ namespace PIUInfinityPatcher
         {
             if (_isBusy) return;
 
-            bool isSelfTest = !string.IsNullOrEmpty(_selfTestClassicImg);
+            bool isSelfTest = !string.IsNullOrEmpty(_selfTestImg);
             if (!_wslReady && !isSelfTest)
             {
                 MessageBox.Show(
@@ -1490,8 +1488,8 @@ namespace PIUInfinityPatcher
                 report.AppendLine("WSL_READY=" + wslOk + " DISTRO=" + distro);
                 if (!wslOk) allOk = false;
 
-                // Test 1: Classic dry-run
-                Invoke((MethodInvoker)delegate { SetInputImage(_selfTestClassicImg); });
+                // Dry-run validation check
+                Invoke((MethodInvoker)delegate { SetInputImage(_selfTestImg); });
                 Invoke((MethodInvoker)delegate { StartRun(true); });
                 _runDoneEvent.WaitOne(TimeSpan.FromSeconds(60));
                 int rc1 = _lastExitCode;
@@ -1504,24 +1502,8 @@ namespace PIUInfinityPatcher
                 if (!t1Ok)
                 {
                     allOk = false;
-                    report.AppendLine("--- CLASSIC LOG ---");
+                    report.AppendLine("--- DRYRUN LOG ---");
                     report.AppendLine(log1);
-                }
-
-                // Test 2: Invalid/truncated image dry-run (must reject cleanly)
-                Invoke((MethodInvoker)delegate { SetInputImage(_selfTestInvalidImg); });
-                Invoke((MethodInvoker)delegate { StartRun(true); });
-                _runDoneEvent.WaitOne(TimeSpan.FromSeconds(60));
-                int rc2 = _lastExitCode;
-                string log2;
-                lock (_logBuffer) { log2 = _logBuffer.ToString(); }
-                bool t2Ok = (rc2 != 0) && log2.Contains("truncated partition") && !log2.Contains("\x1B[");
-                report.AppendLine("INVALID_DRYRUN_RC=" + rc2 + " OK=" + t2Ok);
-                if (!t2Ok)
-                {
-                    allOk = false;
-                    report.AppendLine("--- INVALID LOG ---");
-                    report.AppendLine(log2);
                 }
 
                 report.AppendLine("OVERALL=" + (allOk ? "PASS" : "FAIL"));
@@ -1552,17 +1534,15 @@ namespace PIUInfinityPatcher
             Application.SetCompatibleTextRenderingDefault(false);
 
             string initialImg = "";
-            string stClassic = null;
-            string stInvalid = null;
+            string stImg = null;
             string stOut = null;
 
             for (int i = 0; i < args.Length; i++)
             {
-                if (args[i] == "--self-test" && i + 2 < args.Length)
+                if (args[i] == "--self-test" && i + 1 < args.Length)
                 {
-                    stClassic = args[i + 1];
-                    stInvalid = args[i + 2];
-                    i += 2;
+                    stImg = args[i + 1];
+                    i += 1;
                 }
                 else if (args[i] == "--self-test-out" && i + 1 < args.Length)
                 {
@@ -1575,7 +1555,7 @@ namespace PIUInfinityPatcher
                 }
             }
 
-            MainForm form = new MainForm(initialImg, stClassic, stInvalid, stOut);
+            MainForm form = new MainForm(initialImg, stImg, stOut);
             Application.Run(form);
         }
     }

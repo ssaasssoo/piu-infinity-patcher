@@ -35,7 +35,7 @@ It rebuilds only the operating system partition onto **Debian 12 (Bookworm)** + 
 | **NVMe-Only PCs (`/dev/sda` USB stick)** | **Needs Bare-Metal Testing** | `/dev/sda` & `/dev/sda1` entries added to `/etc/fstab`; needs confirmation alongside `uname_hook.so`. |
 | **Physical PIUIO / LXIO Boards** | **Needs Bare-Metal Testing** | Auto-detection branches preserved in `/system/game.sh`; untested on physical boards under Linux 6.1. |
 | **Legacy BIOS Boot (`i386-pc` + `EF02`)** | **Needs Bare-Metal Testing** | Installed cleanly in GPT output; bare-metal CSM/BIOS boot untested. |
-| **Truncated / Non-Standard Images** | **Out of Scope (Rejected Safely)** | Images with partitions extending past EOF or non-standard layouts are safely rejected during validation. |
+| **Modded / Non-Standard Images** | **Untested** | Only standard Classic Infinity 1.1 images have been tested; modded or non-standard images have not been tested with this patcher. |
 
 See [docs/TESTING_AND_COMPATIBILITY.md](docs/TESTING_AND_COMPATIBILITY.md) for full test details and log collection instructions.
 

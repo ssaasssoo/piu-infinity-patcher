@@ -71,7 +71,7 @@ flowchart LR
    - Parses the partition table with `sfdisk -J` and confirms:
      - Required partitions `p1`, `p2`, and `p4` exist.
      - `p1` starts at sector `>= 262144` (room for `p5` + `p6`).
-     - No partition extends past EOF (safely rejects truncated images).
+     - Warns if a partition extends past EOF (non-standard layouts are untested).
      - The input is not already a patched GPT image with `p5`/`p6`.
    - Reads original `p1`/`p2`/`p4` filesystem types and UUIDs via read-only `losetup --read-only --partscan` + `blkid`.
    - Checks whether sector 56 (byte offset `28672`) is non-zero and verifies free disk space for both workspace (`~7 GiB`) and output (`input_size + 512 MiB`).
@@ -115,4 +115,4 @@ flowchart LR
 - Uses native dark title bar via `DwmSetWindowAttribute` (attributes `20`/`19`), Per-Monitor V2 DPI scaling, custom-painted `DarkProgressBar`, and clickable `GpuCard` controls.
 - Executes `wsl.exe` with `WSL_UTF8=1` to probe WSL2 status, converts Windows paths via `wslpath -a` (normalizing `\` → `/` so backslashes are never dropped), streams stdout/stderr asynchronously with ANSI color stripping, and maps log milestones to progress bar percentages.
 - On **Cancel**, sends `pkill -TERM -f patch-piu-infinity.sh` inside WSL so the bash `trap cleanup` handler cleanly unmounts chroots and detaches loop devices before terminating `wsl.exe`.
-- Includes an automated `--self-test "<classicImg>" "<invalidImg>" --self-test-out "<file>"` flag for headless CI/regression checks.
+- Includes an automated `--self-test "<imgPath>" --self-test-out "<file>"` flag for headless CI/regression checks.

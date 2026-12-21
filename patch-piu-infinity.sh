@@ -300,8 +300,7 @@ for p in parts:
     end = start + size - 1
     by_num[num] = (start, size, end)
     if start + size > file_sectors:
-        print(f"ERROR:Partition {num} extends past EOF (ends at sector {end}, image has {file_sectors} sectors). This image has a truncated partition past EOF. This patcher targets standard Classic Pump It Up Infinity 1.1 images.")
-        sys.exit(0)
+        print(f"[WARN] Partition {num} extends past EOF (ends at sector {end}, image has {file_sectors} sectors) — continuing; non-standard layouts are untested.", file=sys.stderr)
 
 for req in (1, 2, 4):
     if req not in by_num:

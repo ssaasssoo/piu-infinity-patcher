@@ -23,7 +23,7 @@ Reference test system:
 | `piuio_kbd_hook.so` (1000 Hz `evdev`) | **PASS** — 0.74 ms press / 1.05 ms release latency, 0 glitches across 10,044 hold polls in QEMU; confirmed responsive on bare metal |
 | ALSA `dmix @ 48 kHz` (`pcm.!hw` override) | **PASS** — working audio on NZXT USB headset and onboard ALC897 3.5mm |
 | USB Profiles (`vfat` `/etc/fstab`) | **PASS** — profile detected and usable in-game |
-| Patcher GUI (`PIU-Infinity-Patcher.exe`) | **PASS** — compiled 0 errors/warnings; `--self-test` passed WSL2 detection, Classic dry-run (`rc=0`, 100%), and truncated-image rejection (`rc=1`) |
+| Patcher GUI (`PIU-Infinity-Patcher.exe`) | **PASS** — compiled 0 errors/warnings; `--self-test` passed WSL2 detection and Classic dry-run (`rc=0`, 100%) |
 | Patcher Backend E2E (`--gpu mesa`, QEMU) | **PASS** — full `debootstrap`, Linux `6.1.0-59-amd64`, Mesa, QEMU XFS v4 extraction, GPT, dual GRUB2, OVMF boot, `pump` loaded all 32-bit libs |
 
 ---
@@ -71,8 +71,8 @@ The following configurations are implemented in the patcher and pass static/QEMU
 ### 7. Other Audio Interfaces & Multiple USB Devices
 - **What to test:** On systems with multiple USB audio devices (e.g., USB webcam mic + USB headset, or USB dock + USB DAC), the first `/proc/asound/card*/usbid` device wins — check `/var/log/pump_audio.log` if the wrong USB card is selected.
 
-### 8. Truncated or Heavily Modded Images
-- Currently **out of scope** for this automated patcher and safely rejected during validation when an image has partitions extending past EOF or non-standard partition/key layouts.
+### 8. Modded or Non-Standard Images
+- Only standard Classic Pump It Up Infinity 1.1 images have been tested; modded or non-standard images have not been tested with this patcher.
 
 ---
 

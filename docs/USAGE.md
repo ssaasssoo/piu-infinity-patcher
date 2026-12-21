@@ -1,7 +1,7 @@
 # User & Flashing Guide
 
 ## Prerequisites
-1. **Your own Classic Pump It Up Infinity 1.1 MBR `.img`** (~40 GiB). Truncated or non-standard images are automatically detected and rejected.
+1. **Your own Classic Pump It Up Infinity 1.1 MBR `.img`** (~40 GiB). Only standard Classic Infinity 1.1 images have been tested; modded or non-standard images are untested.
 2. **Disk Space:**
    - Output drive: `input_size + 512 MiB` (~41 GiB free for a 40 GiB image).
    - Native Linux build workspace (`/var/tmp` by default): ~7 GiB free.

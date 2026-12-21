@@ -1,0 +1,38 @@
+# Disk images & game archives (NEVER commit copyrighted game assets)
+*.img
+*.raw
+*.iso
+*.vhd
+*.vhdx
+*.qcow2
+*.dat
+*.key
+*.bin
+*.run
+
+# Compiled Linux artifacts & extracted game binaries
+*.so
+*.o
+*.a
+pump
+pump.bak
+microdog_emu
+sector56.bin
+boot.png
+none.xbm
+
+# Logs, caches, and temp/staging directories
+*.log
+*.tmp
+work/
+tmp/
+staging/
+build/
+__pycache__/
+
+# OS / editor metadata
+.DS_Store
+Thumbs.db
+desktop.ini
+*.user
+*.suo

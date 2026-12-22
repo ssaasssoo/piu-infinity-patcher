@@ -5,7 +5,7 @@ A one-click Windows GUI and standalone Linux/WSL2 patcher that modernizes a user
 It rebuilds only the operating system partition onto **Debian 12 (Bookworm)** + **Linux 6.1 LTS** (preserving XFS v4 compatibility for the untouched game/stats partitions) and adds selectable GPU drivers, low-latency 1000 Hz keyboard-to-PIUIO support, universal ALSA audio routing, USB profile support, and dual UEFI + Legacy BIOS boot.
 
 > **Bring Your Own Image — No Game Assets Included**  
-> This repository contains **zero** copyrighted game images, `.dat` archives, dongle keys (`infinity.key`), game binaries (`pump`, `microdog_emu`), legacy `.so` libraries, or HDD sector-56 dumps. Everything proprietary is extracted locally from your own input `.img` at patch time. Your original `.img` is **never modified**.
+> This repository contains **zero** copyrighted game images. Everything proprietary is extracted locally from your own input `.img` at patch time. Your original `.img` is **never modified**.
 
 > **Disclaimer: 100% Vibecoded**  
 > This entire project (patcher scripts, C hooks, Windows GUI, and documentation) was **entirely vibecoded** with AI assistance. It is provided as-is with no warranty — review the code before running it, keep backups of your original images and drives before flashing, and check [Testing Status & Compatibility](docs/TESTING_AND_COMPATIBILITY.md) for what has actually been verified on real hardware.
